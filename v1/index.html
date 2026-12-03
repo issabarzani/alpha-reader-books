@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpha Reader Books — Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Noto+Naskh+Arabic:wght@500;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/core.css">
+<style>
+/* VOICE: Alpha Reader's own editorial voice — a quiet academic press, made easier to buy from
+   IDEA: a reading room: the book of the month on a lectern, then shelves where every cover has its price and a Buy button
+   PICTURE: the featured book, large, with price and one-tap buy, beside the brand title
+   COLOUR and TYPE: the client's cream, ink and deep green; Playfair Display / Noto Naskh Arabic, Inter / Noto Sans Arabic, JetBrains Mono labels
+   LAYOUT: header with search, hero + featured book, books grid, research index, drawings, subject index, footer like theirs */
+:root{color-scheme:light dark;--bg:light-dark(#F7F3EA,#171512);--paper:light-dark(#FCFAF5,#1F1C18);--sheet:light-dark(#FFFDF8,#211E1A);--ink:light-dark(#2B2723,#EFE9DD);--mut:light-dark(#6F675C,#AFA595);--line:light-dark(#E4DDCD,#36312A);--ac:light-dark(#1F4A38,#7FB79A);--rb:4px;--r:10px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,'Noto Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+:lang(ckb) body,:lang(ar) body{line-height:1.8}
+h1,h2,h3,.serif{font-family:'Playfair Display','Noto Naskh Arabic',Georgia,serif;font-weight:700;letter-spacing:-.01em}
+.mono{font:500 11.5px/1.4 'JetBrains Mono','Noto Sans Arabic',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+:lang(ckb) .mono,:lang(ar) .mono{letter-spacing:0;font-size:13px}
+a{color:inherit}button,input{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:72px;flex-wrap:wrap}
+.logo{font:700 19px/1 'Playfair Display',serif;text-decoration:none;color:var(--ac);direction:ltr;text-align:left}
+.logo span{display:block}
+nav{display:flex;gap:2px}
+nav a{text-decoration:none;padding:10px 12px;font-weight:600;font-size:14.5px;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+.srch{flex:1;max-width:300px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:4px;padding:0 12px;background:var(--paper);margin-inline-start:auto}
+.srch input{flex:1;border:0;outline:0;background:none;min-height:42px;font-size:15px}
+.tools{display:flex;gap:8px;align-items:center}
+.langs{display:flex}.langs button{border:0;background:none;min-width:36px;min-height:40px;cursor:pointer;font:500 12px 'JetBrains Mono',monospace;color:var(--mut)}
+.langs button[aria-pressed=true]{color:var(--ac);text-decoration:underline;text-underline-offset:5px}
+.acctb{border-radius:4px;border-color:var(--line)}
+.bagb{position:relative;width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:var(--paper);cursor:pointer;display:grid;place-items:center}
+.bagb span{position:absolute;top:-6px;inset-inline-end:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--ac);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.bagb span[data-n="0"]{display:none}
+@media(max-width:900px){nav{order:3;width:100%;justify-content:space-between;margin-bottom:6px}.srch{order:4;max-width:none;width:100%;margin:0 0 10px}}
+.hero{padding:clamp(36px,6vw,80px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,70px);align-items:center}
+.hero h1{direction:ltr;text-align:start;font-size:clamp(46px,7vw,84px);line-height:1;margin:14px 0 18px;color:var(--ink)}
+[dir=rtl] .hero h1{text-align:right}
+.hero h1 em{display:block;color:var(--ac)}
+.hero p.lead{font:600 clamp(19px,2.2vw,24px)/1.5 'Playfair Display','Noto Naskh Arabic',serif;margin:0 0 10px;max-width:30em}
+.hero p.sub{color:var(--mut);margin:0 0 26px;max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;border:1px solid var(--line);text-decoration:none;font:500 12.5px 'JetBrains Mono','Noto Sans Arabic',monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--paper)}
+.btn.solid{background:var(--ac);border-color:var(--ac);color:#fff}
+:lang(ckb) .btn,:lang(ar) .btn{font-size:15px;letter-spacing:0;font-family:'Noto Sans Arabic',sans-serif;font-weight:600}
+.lect{background:var(--paper);border:1px solid var(--line);padding:26px;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:22px;align-items:end;box-shadow:0 30px 60px -30px rgba(43,39,35,.35)}
+.lect .cv{line-height:0;box-shadow:0 16px 30px rgba(0,0,0,.25);cursor:pointer;border:0;padding:0;background:none}
+.lect .cv svg{width:100%;height:auto}
+.lect h3{font-size:22px;line-height:1.3;margin:8px 0 4px}
+.lect .pr{font:700 26px 'Playfair Display',serif;color:var(--ac);margin:6px 0 0;direction:ltr;text-align:start}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:420px){.lect{grid-template-columns:110px minmax(0,1fr);padding:16px;gap:14px}.lect h3{font-size:18px}}
+.sec{padding:clamp(44px,6vw,80px) 0;border-top:1px solid var(--line)}
+.sec.alt{background:var(--paper)}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:24px}
+.sh h2{font-size:clamp(28px,3.6vw,40px);margin:6px 0 0;line-height:1.1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--paper);cursor:pointer;font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:34px 24px}
+@media(max-width:440px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}}
+.card .cv{display:block;width:100%;border:0;padding:0;background:none;line-height:0;cursor:pointer;box-shadow:0 12px 24px -8px rgba(43,39,35,.4);transition:transform .25s}
+.card .cv:hover{transform:translateY(-5px)}
+.card .cv svg{width:100%;height:auto}
+.card h3{font-size:16.5px;line-height:1.35;margin:14px 0 2px}
+.card .k{font-size:13px;color:var(--mut);margin:0}
+.ri{display:grid;grid-template-columns:120px minmax(0,1fr) 230px;gap:22px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.ri:first-child{border-top:1px solid var(--ink)}
+.ri h3{font-size:clamp(18px,2vw,21px);line-height:1.4;margin:4px 0 2px;cursor:pointer}
+.ri small{color:var(--mut)}
+.ri .ab-buy{margin:0}
+@media(max-width:760px){.ri{grid-template-columns:minmax(0,1fr)}.ri .mono{order:-1}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px}
+.gal .cv{border-radius:2px;box-shadow:none;border:10px solid var(--sheet);outline:1px solid var(--line)}
+.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.idx a{background:var(--paper);padding:24px;text-decoration:none;display:grid;gap:4px;transition:background .2s}
+.idx a:hover{background:var(--bg)}
+.idx b{font:700 22px 'Playfair Display','Noto Naskh Arabic',serif}
+.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px;align-items:center}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps li{border-top:2px solid var(--ac);padding-top:12px}
+.steps b{display:block;font:700 18px 'Playfair Display','Noto Naskh Arabic',serif}
+.steps span{color:var(--mut);font-size:14.5px}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.cards i{font:italic 800 13px/1 Arial,sans-serif;padding:9px 12px;border-radius:4px;background:#fff;color:#1A1F71;border:1px solid var(--line)}
+@media(max-width:760px){.one,.steps{grid-template-columns:1fr}}
+footer{background:var(--paper);border-top:1px solid var(--line);padding-top:40px}
+.fc{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:30px;padding-bottom:30px}
+.fc p{color:var(--mut);margin:8px 0 0;max-width:40ch}
+.fc ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:14.5px}
+.fc a{text-decoration:none;color:var(--mut)}.fc a:hover{color:var(--ink)}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;padding-block:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.bz img{filter:light-dark(none,brightness(0) invert(1))}
+@media(max-width:700px){.fc{grid-template-columns:1fr 1fr}.fc>div:first-child{grid-column:1/-1}}
+.sample{font-size:13px;color:var(--mut);margin:22px 0 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top"><span>Alpha</span><span>Reader</span></a>
+  <nav><a href="#books" data-t="books">کتێبەکان</a><a href="#research" data-t="research">توێژینەوەکان</a><a href="#drawings" data-t="drawings">نیگارەکان</a><a href="#subjects" data-t="browse">بەشەکان</a></nav>
+  <label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" data-ph="search" aria-label="Search"></label>
+  <div class="tools"><div class="langs" aria-label="Language"><button data-lang="ku">KU</button><button data-lang="ar">AR</button><button data-lang="en">EN</button></div>
+    <button class="acctb" data-acct aria-label="Account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span></span></button>
+    <button class="bagb" data-bag aria-label="Bag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-count data-n="0">0</span></button></div>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="mono" data-t="est">Est. 2026 — Digital Library</p>
+    <h1>Alpha Reader <em>Books</em></h1>
+    <p class="lead" data-t="tag"></p>
+    <p class="sub" data-t="sub"></p>
+    <div class="btns"><a class="btn solid" href="#books" data-t="browseBooks"></a><a class="btn" href="#research" data-t="browseRes"></a></div>
+  </div>
+  <div class="lect" id="lect"></div>
+</div></section>
+
+<section class="sec" id="books"><div class="wrap">
+  <div class="sh"><div><p class="mono" data-t="libSel"></p><h2 data-t="featured"></h2></div><div class="chips" id="chips"></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="sec alt" id="research"><div class="wrap">
+  <div class="sh"><div><p class="mono" data-t="newIdx"></p><h2 data-t="latest"></h2></div></div>
+  <div id="papers"></div>
+</div></section>
+
+<section class="sec" id="drawings"><div class="wrap">
+  <div class="sh"><div><p class="mono" data-t="artFile"></p><h2 data-t="gallery"></h2></div></div>
+  <div class="gal" id="gal"></div>
+  <p class="sample" data-t="sample"></p>
+</div></section>
+
+<section class="sec alt" id="subjects"><div class="wrap">
+  <div class="sh"><div><p class="mono" data-t="subIdx"></p><h2 data-t="browse"></h2></div></div>
+  <div class="idx" id="idx"></div>
+</div></section>
+
+<section class="sec"><div class="wrap one">
+  <div><p class="mono" data-t="securePdf"></p><h2 style="font-size:clamp(28px,3.6vw,40px);margin:6px 0 10px" data-t="one"></h2><p style="color:var(--mut);margin:0" data-t="oneT"></p>
+    <div class="cards"><i>VISA</i><i>Mastercard</i><i>PDF ↓</i></div></div>
+  <ol class="steps"><li><b data-t="how1"></b><span data-t="how1t"></span></li><li><b data-t="how2"></b><span data-t="how2t"></span></li><li><b data-t="how3"></b><span data-t="how3t"></span></li></ol>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fc">
+    <div><a class="logo" href="#top"><span>Alpha</span><span>Reader</span></a><p data-t="sub"></p></div>
+    <div><p class="mono" data-t="books"></p><ul><li><a href="#books" data-t="books"></a></li><li><a href="#research" data-t="research"></a></li><li><a href="#drawings" data-t="drawings"></a></li><li><a href="#subjects" data-t="browse"></a></li></ul></div>
+    <div><p class="mono" data-t="contact"></p><ul><li><a href="#top" data-t="privacy"></a></li><li><a href="#top" data-t="terms"></a></li><li><a href="#top" data-t="refund"></a></li><li><span dir="ltr" data-phone></span></li></ul></div>
+  </div>
+  <div class="fb"><span>© 2026 Alpha Reader Books. <span data-t="rights"></span> · <span data-t="securePdf"></span></span>
+    <a class="bz" href="https://bazho.pages.dev" target="_blank" rel="noopener">Powered by <b>BAZHO GROUP</b> <img src="../assets/bazho.png" alt="Bazho"></a></div>
+</div></footer>
+
+<a class="ab-back" href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-t="samples">گەڕانەوە بۆ نموونەکان</span></a>
+<script src="../assets/core.js"></script>
+<script>
+{
+  const {ITEMS,t,L,esc,price,thumb,kind,num,match,buyBox} = AB;
+  const $ = id => document.getElementById(id);
+  let cat = 'all', q = '';
+  const card = it => `<article class="card"><button class="cv" data-open="${it.id}" aria-label="${esc(L(it.t))}">${thumb(it)}</button>
+    <h3>${esc(L(it.t))}</h3><p class="k">${esc(kind(it))} · ${esc(AB.meta(it))}</p>${buyBox(it)}</article>`;
+  window.render = () => {
+    const f = AB.get('b9');
+    $('lect').innerHTML = `<button class="cv" data-open="${f.id}" aria-label="${esc(L(f.t))}">${thumb(f)}</button><div><p class="mono">${esc(t('featured'))}</p><h3>${esc(L(f.t))}</h3><p class="k" style="margin:0;color:var(--mut)">${esc(kind(f))} · ${esc(AB.meta(f))}</p><p class="pr">${esc(price(f.p))}</p>${buyBox(f)}</div>`;
+    $('chips').innerHTML = ['all','sci','edu','cul'].map(c => `<button data-cat="${c}" aria-pressed="${c===cat}">${esc(t(c))}</button>`).join('');
+    const books = ITEMS.filter(i => i.type==='book' && (cat==='all' || i.cat===cat) && match(i,q));
+    $('grid').innerHTML = books.length ? books.map(card).join('') : `<p style="color:var(--mut)">${esc(t('none'))}</p>`;
+    $('papers').innerHTML = ITEMS.filter(i => i.type==='res' && match(i,q)).map(it => `<article class="ri"><span class="mono">${esc(kind(it))}</span>
+      <div><h3 data-open="${it.id}" tabindex="0">${esc(L(it.t))}</h3><small>PDF · ${num(it.pg)} ${esc(t('pages'))}</small></div>${buyBox(it)}</article>`).join('') || `<p style="color:var(--mut)">${esc(t('none'))}</p>`;
+    $('gal').innerHTML = ITEMS.filter(i => i.type==='art' && match(i,q)).map(card).join('');
+    const n = c => ITEMS.filter(i => i.type==='book' && i.cat===c).length;
+    $('idx').innerHTML = [['sci',n('sci'),'#books'],['edu',n('edu'),'#books'],['cul',n('cul'),'#books'],['research',6,'#research'],['drawings',6,'#drawings']]
+      .map(([k,c,h]) => `<a href="${h}" data-go="${k}"><span class="mono">${num(c)}</span><b>${esc(t(k))}</b></a>`).join('');
+  };
+  $('chips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; render(); } });
+  $('idx').addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a && ['sci','edu','cul'].includes(a.dataset.go)) { cat = a.dataset.go; render(); } });
+  $('q').addEventListener('input', e => { q = e.target.value; render(); });
+}
+</script>
+</body>
+</html>

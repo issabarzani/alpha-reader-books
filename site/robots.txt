@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alphabooksreader.pages.dev/sitemap.xml

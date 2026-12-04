@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alphabooksreader — کتێب و توێژینەوەی زانستی | Books &amp; Research | كتب وأبحاث</title>
+<meta name="description" content="Alphabooksreader (ئەلفا بووکس ڕیدەر · ألفا بوكس ريدر): کتێبخانەی ژمارەیی بۆ کڕینی کتێبی زانستی، پەروەردەیی و ڕۆشنبیری، توێژینەوە و نیگار بە PDF. Buy scientific, educational and cultural e-books and research papers as instant PDF downloads. كتب وأبحاث علمية بصيغة PDF.">
+<meta name="keywords" content="Alphabooksreader, Alpha Books Reader, Alpha Reader Books, alphabooksreader, ئەلفا بووکس ڕیدەر, ألفا بوكس ريدر, کتێبی ئەلیکترۆنی, کتێبی کوردی PDF, توێژینەوەی زانستی, كتب الكترونية, أبحاث علمية, e-books, research papers, PDF books, Kurdistan, Erbil, Middle East">
+<meta name="author" content="Alphabooksreader">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://alphabooksreader.pages.dev/">
+<meta name="theme-color" content="#173A2C">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alphabooksreader">
+<meta property="og:title" content="Alphabooksreader — باشترین کتێب و توێژینەوە زانستییەکانی ڕۆژهەڵاتی ناوەڕاست">
+<meta property="og:description" content="Books and scientific research of the Middle East — buy by card, download the PDF instantly. کتێب و توێژینەوەی زانستی بە PDF.">
+<meta property="og:url" content="https://alphabooksreader.pages.dev/">
+<meta property="og:image" content="https://alphabooksreader.pages.dev/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ckb_IQ"><meta property="og:locale:alternate" content="ar_IQ"><meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alphabooksreader — Books &amp; Research">
+<meta name="twitter:image" content="https://alphabooksreader.pages.dev/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://alphabooksreader.pages.dev/#org","name":"Alphabooksreader","alternateName":["Alpha Books Reader","Alpha Reader Books","ئەلفا بووکس ڕیدەر","ألفا بوكس ريدر"],"url":"https://alphabooksreader.pages.dev/","logo":"https://alphabooksreader.pages.dev/favicon.svg","telephone":"+9647866119033","sameAs":["https://alphabooksreader.com/"]},
+{"@type":"WebSite","@id":"https://alphabooksreader.pages.dev/#site","name":"Alphabooksreader","alternateName":["Alpha Books Reader","ئەلفا بووکس ڕیدەر","ألفا بوكس ريدر"],"url":"https://alphabooksreader.pages.dev/","inLanguage":["ckb","ar","en"],"publisher":{"@id":"https://alphabooksreader.pages.dev/#org"}},
+{"@type":"OnlineStore","name":"Alphabooksreader","url":"https://alphabooksreader.pages.dev/","description":"Digital library selling scientific, educational and cultural e-books, research papers and drawings as PDF downloads.","currenciesAccepted":"USD","paymentAccepted":"Credit Card, Debit Card","areaServed":"Worldwide","parentOrganization":{"@id":"https://alphabooksreader.pages.dev/#org"}}
+]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/core.css">
+<style>
+/* VOICE: a reading room — calm, bookish, unhurried
+   IDEA: the page is a library wall: spines on a shelf, shelves per category, a filing drawer of papers, a hung gallery
+   PICTURE: a full-width shelf of standing book spines under the title, each one clickable
+   COLOUR and TYPE: library green #0F3B2F + mint + coral price tags; Noto Naskh Arabic / Lora for titles, Noto Sans Arabic / DM Sans for text
+   LAYOUT: green hero with shelf, then three stacked rooms: books (3 shelves), research (drawer list), drawings (wall) */
+:root{color-scheme:light dark;--g:#173A2C;--g2:#1F4A38;--mint:light-dark(#E6ECDF,#1E3328);--bg:light-dark(#F7F3EA,#121612);--ink:light-dark(#2B2723,#ECE7DC);--mut:light-dark(#6F675C,#A9A496);--line:light-dark(#E4DDCD,#2D3229);--ac:light-dark(#1F4A38,#86C3A2);--wood:light-dark(#CDB48C,#5E4C36);--sheet:light-dark(#FFFDF8,#1A1E19);--r:6px;--rb:4px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,'Noto Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+.serif,h1,h2,h3{font-family:'Playfair Display','Noto Naskh Arabic',serif}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.hero{background:var(--g);color:#F1F7F3;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 80% 0%,rgba(185,211,176,.14),transparent 60%),radial-gradient(40% 60% at 0% 100%,rgba(255,255,255,.06),transparent 70%)}
+nav{position:sticky;top:0;z-index:40;background:var(--g);color:#F1F7F3;border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:70px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;direction:ltr}
+.logo svg{flex:none}
+.logo b{font:700 21px/1 'Playfair Display',serif}
+.links{display:flex;gap:2px;margin-inline:auto}
+.links a{text-decoration:none;padding:10px 14px;border-radius:6px;font-weight:600;opacity:.82}
+.links a:hover{opacity:1;background:rgba(255,255,255,.08)}
+.tools{display:flex;gap:8px;align-items:center}
+.langs{display:flex;gap:2px}
+.langs button{border:0;background:none;color:inherit;font:500 12px/1 'JetBrains Mono',monospace;min-width:40px;min-height:40px;border-radius:6px;opacity:.6;cursor:pointer}
+.langs button[aria-pressed=true]{opacity:1;background:rgba(255,255,255,.12)}
+.bagb{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.3);border-radius:6px;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.bagb span{background:#B9D3B0;color:#173A2C!important;color:#fff;border-radius:4px;padding:0 7px;font-size:13px}
+@media(max-width:820px){.links{order:3;width:100%;margin:0 0 8px;justify-content:space-between}.links a{padding:8px 6px}.tools{margin-inline-start:auto}}
+.intro{position:relative;padding:clamp(40px,7vw,90px) 0 0;text-align:center}
+.est{font:500 12px 'JetBrains Mono','Noto Sans Arabic',monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:0 0 10px}
+.brand{direction:ltr;font-size:clamp(34px,7vw,82px)!important;line-height:1!important;margin:0 auto 16px!important}.brand em{color:#B9D3B0}
+.tg{font-size:clamp(20px,2.6vw,28px);font-weight:600;margin:0 auto 10px;max-width:24em;line-height:1.4}
+.intro h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:0 auto 14px;max-width:18em;text-wrap:balance;font-weight:700}
+.intro p{max-width:56ch;margin:0 auto;opacity:.82;font-size:17px}
+.shelf{position:relative;margin-top:clamp(30px,5vw,56px);padding-inline:max(3vw,10px)}
+.spines{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:clamp(200px,24vw,290px);overflow:hidden}
+.sp{flex:0 1 54px;height:var(--h);background:var(--c);border:0;padding:12px 0;border-radius:3px 3px 0 0;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),inset -2px 0 0 rgba(255,255,255,.12);transition:transform .3s cubic-bezier(.2,.8,.2,1);font:inherit}
+.sp:hover,.sp:focus-visible{transform:translateY(-14px)}
+.sp b{writing-mode:vertical-rl;font:600 14px/1.1 'Noto Naskh Arabic',Lora,serif;max-height:calc(var(--h) - 60px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sp i{width:18px;height:18px;border-radius:50%;background:var(--a);flex:none}
+.sp.lean{transform:rotate(-6deg);transform-origin:bottom left;margin-inline:10px}
+.plank{height:16px;background:linear-gradient(#2A6B57,#123F33);border-radius:2px;box-shadow:0 14px 26px rgba(0,0,0,.35)}
+.room{padding:clamp(44px,6vw,84px) 0 0}
+.rh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:8px}
+.rh h2{font-size:clamp(30px,4vw,44px);margin:0;line-height:1.1}
+.rh p{margin:0;color:var(--mut)}
+.row{margin-top:26px}
+.row h3{font-size:21px;margin:0;display:flex;align-items:center;gap:12px;flex:1}
+.row>.head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.row h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.nav2{display:flex;gap:6px}
+.nav2 button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--sheet);color:var(--ink);cursor:pointer;font-size:18px}
+.strip{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 0;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.bk{flex:0 0 clamp(160px,18vw,200px);scroll-snap-align:start;text-align:center}
+.bk>button{border:0;padding:0;background:none;cursor:pointer;width:100%;line-height:0;box-shadow:0 16px 26px rgba(0,0,0,.2);border-radius:2px 4px 4px 2px;overflow:hidden;transition:transform .3s}
+.bk>button:hover{transform:translateY(-8px)}
+.bk svg{width:100%;height:auto}
+.ledge{height:12px;background:var(--wood);margin-top:-2px;border-radius:2px;box-shadow:0 8px 14px rgba(0,0,0,.12)}
+.tagp{display:block;text-align:start;margin-top:14px;background:var(--sheet);border:1px solid var(--line);padding:8px 12px 9px;border-radius:4px;max-width:100%;position:relative}
+.tagp::before{content:"";position:absolute;top:-6px;left:50%;width:10px;height:10px;background:inherit;border-inline-start:1px solid var(--line);border-top:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.tagp b{display:block;font:600 15px/1.35 'Playfair Display','Noto Naskh Arabic',serif}
+.tagp span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.tagp .ab-buy{margin-top:8px}
+.bk .ledge{margin-inline:-14px}
+.drawer{margin-top:22px;border-top:2px solid var(--ink)}
+.pp{display:grid;grid-template-columns:64px minmax(0,1fr) 240px;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.pp .mini{line-height:0;box-shadow:0 0 0 1px var(--line),0 6px 12px rgba(0,0,0,.08)}.pp .mini svg{width:100%;height:auto}
+.pp h3{margin:0 0 4px;font-size:18.5px;line-height:1.35}
+.pp small{color:var(--mut);font-size:14px}
+.pp .fld{display:inline-block;background:var(--mint);color:var(--ink);padding:1px 10px;border-radius:999px;font-size:13px;font-weight:600;margin-inline-end:8px}
+.pp .pr{font-weight:700;color:var(--ac);white-space:nowrap;font-size:17px}
+.pp .open{min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:6px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:640px){.pp{grid-template-columns:56px minmax(0,1fr);gap:10px 14px}.pp .ab-buy{grid-column:2;margin:0}}
+.pp .ab-buy{margin:0}.fr .ab-buy{max-width:260px;margin-inline:auto}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:36px;margin-top:26px;padding:clamp(24px,4vw,44px);background:var(--mint);border-radius:4px}
+.fr{text-align:center}
+.fr>button{border:0;cursor:pointer;width:100%;padding:16px;background:#fff;box-shadow:0 0 0 8px #1F2B26,0 22px 34px rgba(0,0,0,.25);line-height:0;transition:transform .3s}
+.fr>button:hover{transform:scale(1.03)}
+.fr svg{width:100%;height:auto}
+.fr p{margin:26px 0 0;font:600 16px/1.4 'Playfair Display','Noto Naskh Arabic',serif}
+.fr span{color:var(--ac);font-weight:700;white-space:nowrap}
+.sample{color:var(--mut);font-size:13px;margin:16px 0 0}
+.how{background:var(--g);color:#EAF4EE;margin-top:clamp(50px,7vw,90px)}
+.how .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;padding-block:clamp(40px,6vw,70px)}
+.how h2{font-size:clamp(26px,3vw,34px);margin:0}
+.how div b{display:block;font:700 19px 'Playfair Display','Noto Naskh Arabic',serif;margin-bottom:4px}
+.how div span{opacity:.8}
+.how .n{font:700 34px/1 'Playfair Display',serif;color:#B9D3B0;display:block;margin-bottom:8px}
+.ctc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.ctc .num{font-weight:700;font-size:19px;direction:ltr}
+.ctc p{margin:0;opacity:.8;flex:1 1 260px}
+@media(max-width:760px){.how .wrap{grid-template-columns:1fr 1fr}.how h2{grid-column:1/-1}}
+footer{background:#0A2A21;color:#C9DCD2}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;padding-block:22px;font-size:14px}
+.bz img{filter:brightness(0) invert(1)}
+.cards{display:flex;flex-wrap:wrap;gap:8px}.cards i{font:italic 800 13px/1 Arial,sans-serif;padding:9px 12px;border-radius:6px;background:#fff;color:#1A1F71;border:1px solid rgba(0,0,0,.08)}
+[lang=ckb] .est,[lang=ar] .est{letter-spacing:0;text-transform:none;font-family:'Noto Sans Arabic',sans-serif;font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#E6ECDF"/><text x="17" y="25" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#173A2C">α</text></svg><b>Alphabooksreader</b></a>
+  <div class="links"><a href="#books" data-t="books">کتێبەکان</a><a href="#research" data-t="research">توێژینەوەکان</a><a href="#drawings" data-t="drawings">ڕەسمەکان</a></div>
+  <div class="tools"><div class="langs" aria-label="Language"><button data-lang="ku">KU</button><button data-lang="ar">AR</button><button data-lang="en">EN</button></div>
+    <button class="acctb" data-acct aria-label="Account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>چوونەژوورەوە</span></button><button class="bagb" data-bag><span data-t="bag">سەبەتە</span><span data-count>0</span></button></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="intro wrap"><p class="est" data-t="est"></p><h1 class="brand">Alphabooks<em>reader</em></h1><h2 class="tg" data-t="tag"></h2><p data-t="sub"></p></div>
+  <div class="shelf"><div class="spines" id="spines"></div><div class="plank"></div></div>
+</header>
+
+<main class="wrap">
+  <section class="room" id="books">
+    <div class="rh"><h2 data-t="books"></h2><p data-t="online"></p></div>
+    <div id="shelves"></div>
+  </section>
+  <section class="room" id="research">
+    <div class="rh"><h2 data-t="research"></h2><p>PDF</p></div>
+    <div class="drawer" id="papers"></div>
+  </section>
+  <section class="room" id="drawings">
+    <div class="rh"><h2 data-t="drawings"></h2><p data-t="artFile"></p></div>
+    <div class="wall" id="wall"></div>
+    <p class="sample" data-t="sample"></p>
+  </section>
+</main>
+
+<section class="how"><div class="wrap">
+  <h2 data-t="how"></h2>
+  <div><span class="n">1</span><b data-t="how1"></b><span data-t="how1t"></span></div>
+  <div><span class="n">2</span><b data-t="how2"></b><span data-t="how2t"></span></div>
+  <div><span class="n">3</span><b data-t="how3"></b><span data-t="how3t"></span></div>
+  <div class="ctc"><span class="cards"><i>VISA</i><i>Mastercard</i><i>PDF ↓</i></span><p data-t="delivery"></p></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Alphabooksreader · <span data-t="online"></span> · <span dir="ltr" data-phone></span></span>
+  <a class="bz" href="https://bazho.pages.dev" target="_blank" rel="noopener">Powered by <b>BAZHO GROUP</b> <img src="assets/bazho.png" alt="Bazho"></a></div></footer>
+
+<noscript><p style="padding:20px">Alphabooksreader — ئەلفا بووکس ڕیدەر — ألفا بوكس ريدر: باشترین کتێب و توێژینەوە زانستییەکانی ڕۆژهەڵاتی ناوەڕاست. Books and scientific research of the Middle East as PDF downloads. أفضل الكتب والأبحاث العلمية في الشرق الأوسط.</p></noscript>
+<script src="assets/core.js"></script>
+<script>
+{
+  const {ITEMS,t,L,esc,price,thumb,kind,num} = AB;
+  const $ = id => document.getElementById(id);
+  const books = ITEMS.filter(i => i.type === 'book');
+  const H = [92,78,100,84,70,96,88,74,100,82,90,76];
+
+  window.render = () => {
+    $('spines').innerHTML = books.map((it,i) => { const [c,a] = AB.color(it);
+      return `<button class="sp${i===5?' lean':''}" style="--c:${c};--a:${a};--h:${H[i]}%" data-open="${it.id}" aria-label="${esc(L(it.t))}"><b>${esc(L(it.t))}</b><i></i></button>`; }).join('');
+    $('shelves').innerHTML = ['sci','edu','cul'].map(c => `<div class="row"><div class="head"><h3><span>${esc(t(c))}</span></h3><div class="nav2"><button data-sc="${c}" data-d="-1" aria-label="Previous">‹</button><button data-sc="${c}" data-d="1" aria-label="Next">›</button></div></div>
+      <div class="ledgerow"><div class="strip" id="s-${c}">${books.filter(b => b.cat===c).map(b => `<div class="bk"><button data-open="${b.id}" aria-label="${esc(L(b.t))}">${thumb(b)}</button><div class="ledge"></div>
+        <div class="tagp"><b>${esc(L(b.t))}</b><span>${esc(AB.meta(b))}</span>${AB.buyBox(b)}</div></div>`).join('')}</div></div></div>`).join('');
+    $('papers').innerHTML = ITEMS.filter(i => i.type==='res').map(it => `<article class="pp"><div class="mini" data-open="${it.id}" tabindex="0" role="button" aria-label="${esc(L(it.t))}" style="cursor:pointer">${thumb(it)}</div>
+      <div><h3 data-open="${it.id}" style="cursor:pointer">${esc(L(it.t))}</h3><small><span class="fld">${esc(kind(it))}</span>PDF · ${num(it.pg)} ${esc(t('pages'))}</small></div>
+      ${AB.buyBox(it)}</article>`).join('');
+    $('wall').innerHTML = ITEMS.filter(i => i.type==='art').map(it => `<div class="fr"><button data-open="${it.id}" aria-label="${esc(L(it.t))}">${thumb(it)}</button>
+      <p>${esc(L(it.t))}</p>${AB.buyBox(it)}</div>`).join('');
+  };
+  $('shelves').addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (!b) return;
+    const s = $('s-'+b.dataset.sc), rtl = document.dir === 'rtl';
+    s.scrollBy({left: (+b.dataset.d) * (rtl ? -1 : 1) * s.clientWidth * .8, behavior:'smooth'}); });
+}
+</script>
+</body>
+</html>
